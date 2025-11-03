@@ -10,7 +10,7 @@
     "c": "wsl gcc langs/sketch.c -o dist/sketch_c && wsl ./dist/sketch_c",
     "cpp": "wsl g++ langs/sketch.cpp -o dist/sketch_cpp && wsl ./dist/sketch_cpp",
     "java": "wsl bash -c \"javac -d dist langs/sketch.java && MAIN_CLASS=$(grep 'class ' langs/sketch.java | head -1 | sed 's/class //' | sed 's/ .*//' | sed 's/{.*//') && java -ea -cp dist \\$MAIN_CLASS\"",
-    "rust": "wsl bash -c \"source ~/.cargo/env && rustc --test langs/sketch.rs -o dist/sketch_test --edition 2021 && dist/sketch_test && rustc --crate-name main --crate-type lib langs/sketch.rs --out-dir dist && rustdoc --crate-name main --test langs/sketch.rs --edition 2021 -L dist\""
+    "rust": "wsl bash -c \"source ~/.cargo/env && cargo test --target-dir dist && cargo build --lib --release --target-dir dist\""
   },
   "keywords": [],
   "author": "",
